@@ -19,5 +19,20 @@
       "Bash(tail:*)",
       "Bash(python:*)"
     ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh .claude/scripts/run_format.sh",
+            "statusMessage": "Formatting (isort, black)...",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }
