@@ -141,6 +141,44 @@ generate(
 )
 ```
 
+The noiser and the denoiser are plain `torch.nn.Module`s; a training loop on random data:
+
+```python
+import torch as th
+
+from music_diffusion.networks import Denoiser, Noiser, mse, normal_kl_div
+
+steps = 4096
+noiser = Noiser(steps)
+denoiser = Denoiser(
+    steps,
+    time_size=32,
+    unet_channels=[(2, 8), (8, 16), (16, 32)],
+    unet_group_norm_nums=[2, 4, 8],
+    z_size=8,
+)
+optim = th.optim.Adam(denoiser.parameters(), lr=1e-4)
+
+# batch × (magnitude, inst. frequency) × frequency bins × STFT frames
+x_0 = th.randn(4, 2, 64, 64)  # chunk to denoise
+x_ref = th.randn(4, 2, 64, 64)  # another chunk of the same piece
+
+for _ in range(10):
+    z = denoiser.encode(x_ref)
+    t = th.randint(0, steps, (4, 1))
+
+    x_t, v = noiser(x_0, t)
+    v_theta, var_interp = denoiser(x_t, t, z)
+
+    q_mu, q_var = noiser.posterior(x_t, x_0, t)
+    p_mu, p_var = denoiser.prior(x_t, t, v_theta.detach(), var_interp)
+    loss = (mse(v, v_theta) + normal_kl_div(q_mu, q_var, p_mu, p_var)).mean()
+
+    optim.zero_grad()
+    loss.backward()
+    optim.step()
+```
+
 ## Documentation
 
 | document | content |
