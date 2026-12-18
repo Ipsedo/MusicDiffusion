@@ -11,7 +11,14 @@ uv sync
 ```
 
 Python ≥ 3.14. On Linux and Windows, `torch`, `torchaudio`, `torchvision` and `torchcodec` come
-from the PyTorch CUDA 13.0 index (`pyproject.toml`). The entry point is
+from a PyTorch index chosen by a dependency group of `pyproject.toml`: `cuda` (CUDA 13.0, the
+default) or `cpu`, the CPU-only build, much smaller to download:
+
+```shell
+uv sync --group cpu --no-group cuda
+```
+
+The entry point is
 `python -m music_diffusion` or the `music_diffusion` script, inside the `uv` environment
 (`uv run …` or `.venv/bin/…`).
 

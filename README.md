@@ -70,12 +70,18 @@ uv add music_diffusion
 uv tool install music_diffusion
 ```
 
-From source (on Linux and Windows, PyTorch comes from the CUDA 13.0 wheel index):
+From source (on Linux and Windows, PyTorch comes by default from the CUDA 13.0 wheel index):
 
 ```bash
 git clone https://github.com/Ipsedo/MusicDiffusion.git
 cd MusicDiffusion
 uv sync
+```
+
+For a machine without a GPU, the CPU-only build of PyTorch is much smaller to download:
+
+```bash
+uv sync --group cpu --no-group cuda
 ```
 
 The commands below run from a source checkout (`uv run music_diffusion …`); once installed from
