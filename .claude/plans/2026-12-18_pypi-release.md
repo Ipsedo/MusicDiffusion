@@ -7,21 +7,21 @@
 
 ## Decided
 
-- The packaging commits 5031237 and 52e6b53 are verified by CI on ffaa573: mypy, pylint, pytest
-  green; its « Formatting » failure came from the README patch file alone, removed since.
+- Every commit up to dff54f4 is pushed and green on CI.
+- The tag waits for adjustments the developer wants first (developer, 2026-12-18).
 
 ## Open
 
-- Push of `master`: push question.
+- The adjustments before the tag: their content is the developer's to give.
 - Tag `v1.2.0`: the developer's.
 
 ## Steps left
 
-1. ▶ On pypi.org, the developer adds a pending trusted publisher: project `music-diffusion`,
+1. ▶ The developer's adjustments, each through its own gate, then pushed. Verified: workflow CI
+   green on the last commit.
+2. On pypi.org, the developer adds a pending trusted publisher: project `music-diffusion`,
    owner `Ipsedo`, repository `MusicDiffusion`, workflow `release.yml`, environment `pypi`.
    Verified: it is listed under « Your publishing ».
-2. Push `master`, after the push question. Verified: workflow CI green, the README on GitHub
-   opens on the centred title and badges.
 3. The developer tags `v1.2.0` on `master` and pushes it. Verified: workflow Release green,
    `https://pypi.org/pypi/music-diffusion/json` returns 200 with version 1.2.0.
 4. Delete this file in the last commit of the work.
