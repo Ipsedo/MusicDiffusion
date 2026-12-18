@@ -18,21 +18,12 @@ interface, MLflow experiment tracking.
 
 ## How it works
 
-```mermaid
-flowchart LR
-    W["audio<br/>16 kHz mono"] --> S["STFT<br/>magnitude + inst. frequency<br/>2 × 512 × 512 (4.1 s)"]
-    R["another chunk<br/>of the same piece"] --> E["chunk encoder<br/>z (32)"]
-    S -->|"noise x_t"| U["U-Net<br/>predicts v and variance"]
-    E -->|"FiLM"| U
-    U -->|"sampler"| O["x_0 → inverse STFT<br/>→ wav"]
-```
-
 A chunk $x_0 \in \mathbb{R}^{2 \times 512 \times 512}$ (frequency bins × STFT frames) is noised by a
 cosine schedule over $T = 4096$ steps:
 
-$$x_t = \sqrt{\bar\alpha_t}\, x_0 + \sqrt{1 - \bar\alpha_t}\, \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I)$$
+$$x_t = \sqrt{\bar\alpha_t} x_0 + \sqrt{1 - \bar\alpha_t} \varepsilon, \qquad \varepsilon \sim \mathcal{N}(0, I)$$
 
-The U-Net predicts the velocity $v = \sqrt{\bar\alpha_t}\,\varepsilon - \sqrt{1 - \bar\alpha_t}\, x_0$
+The U-Net predicts the velocity $v = \sqrt{\bar\alpha_t} \varepsilon - \sqrt{1 - \bar\alpha_t} x_0$
 and interpolates the variance of the reverse step between $\beta_t$ and $\tilde\beta_t$, trained
 with an MSE on $v$ plus a KL term. Since `z` is encoded from another chunk of the piece, it can
 only carry what the whole piece shares: instruments, register, tempo, texture.
