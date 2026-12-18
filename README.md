@@ -55,6 +55,15 @@ Note : the dataset format changed with the conditioning (chunks are saved as
 `magn_phase_{song}_{chunk}.pt`), datasets created before must be regenerated
 with the `create_data` command.
 
+## Documentation
+
+- [Usage](docs/USAGE.md): every command, option, output file and logged metric
+- [Architecture](docs/ARCHITECTURE.md): modules, classes, training and generation flows
+- [Neural architecture](docs/neural_architecture.md): U-Net, chunk encoder, conditioning
+- [Diffusion formulation](docs/diffusion_formulation.md): representation, noise schedule,
+  prediction, loss, samplers
+- [Decisions](docs/decisions.md): register of design decisions
+
 ## References
 [1] [Denoising Diffusion Probabilistic Models](https://arxiv.org/abs/2006.11239), Jonathan Ho, Ajay Jain, Pieter Abbeel - 2020
 
