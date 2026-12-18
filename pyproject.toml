@@ -1,5 +1,5 @@
 [project]
-name = "music_diffusion"
+name = "music-diffusion"
 version = "1.2.0"
 description = "Music synthesis with diffusion models"
 readme = "README.md"

@@ -57,17 +57,17 @@ weights trained on 4.1 s chunks denoise a piece of any number of chunks.
 
 Requires Python ≥ 3.14 and FFmpeg (for `torchcodec`).
 
-From [PyPI](https://pypi.org/project/music_diffusion/), with pip:
+From [PyPI](https://pypi.org/project/music-diffusion/), with pip:
 
 ```bash
-pip install music_diffusion
+pip install music-diffusion
 ```
 
 or with [uv](https://docs.astral.sh/uv/), as a project dependency or as a standalone CLI:
 
 ```bash
-uv add music_diffusion
-uv tool install music_diffusion
+uv add music-diffusion
+uv tool install music-diffusion
 ```
 
 From source (on Linux and Windows, PyTorch comes by default from the CUDA 13.0 wheel index):
