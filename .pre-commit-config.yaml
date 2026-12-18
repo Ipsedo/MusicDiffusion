@@ -29,7 +29,7 @@ repos:
         files: "\\.(py)$"
   - repo: local
     hooks:
-      - id: identity
+      - id: mypy
         name: mypy
         language: system
         entry: mypy
@@ -37,7 +37,7 @@ repos:
         types: [ python ]
         pass_filenames: false
         require_serial: true
-      - id: identity
+      - id: pylint
         name: pylint
         language: system
         entry: pylint
@@ -45,7 +45,7 @@ repos:
         types: [ python ]
         pass_filenames: false
         require_serial: true
-      - id: identity
+      - id: pytest
         name: pytest
         language: system
         entry: python

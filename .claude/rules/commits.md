@@ -8,13 +8,14 @@ One change, one commit, asked first.
 - Conventional Commits: `type(scope): subject`, English, imperative. The message carries the
   reason of the change and what it replaced. No signature line of any kind: this overrides the
   default attribution.
-- Branches: work is committed on `develop`, or on a short-lived branch rebased onto it and
-  fast-forwarded; `master` receives `develop` through a pull request. `git pull --rebase`. Push
-  and pull request on request.
+- Trunk: `master` is the only long-lived branch. Work is committed on it, or on a short-lived
+  branch rebased onto it and fast-forwarded: no merge commit, no `develop`. `git pull --rebase`.
+  Push on request.
 - The git pre-commit hook runs the whole pipeline of skill `final-check`; a commit it refuses is
   fixed at the cause, never passed with `--no-verify`.
-- A release is the `version` of `pyproject.toml` raised above the last tag when `develop` reaches
-  `master`: the CD workflow tags and publishes it. The version is the developer's to raise.
+- A release is a tag `vX.Y.Z` pushed on a commit of `master`, equal to the `version` of
+  `pyproject.toml`: workflow `release.yml` builds it and publishes it to GitHub and PyPI. The
+  version and the tag are the developer's.
 - The commit that completes a work file deletes it.
 
 Rationale: φsession-state

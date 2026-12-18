@@ -2,14 +2,15 @@ name: CI
 
 on:
   push:
-    branches: [ master, develop ]
-  pull_request:
-    branches: [ master ]
+    branches: ["**"]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
-  check:
+  checks:
     runs-on: ubuntu-latest
-
     steps:
       - uses: actions/checkout@v5
 
@@ -18,17 +19,29 @@ jobs:
 
       - uses: astral-sh/setup-uv@v6
         with:
-          python-version: "3.14"
           enable-cache: true
 
       - name: Install dependencies
-        run: uv sync --locked --group dev
+        run: uv sync --locked
 
-      - name: Type check (mypy)
-        run: uv run mypy src/music_diffusion tests
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-${{ hashFiles('.pre-commit-config.yaml') }}
 
-      - name: Lint (pylint)
-        run: uv run pylint src/music_diffusion tests
+      - name: Formatting
+        run: uv run pre-commit run --all-files --show-diff-on-failure
+        env:
+          SKIP: mypy,pylint,pytest
 
-      - name: Tests (pytest)
-        run: uv run python -m pytest tests
+      - name: mypy
+        if: ${{ !cancelled() }}
+        run: uv run pre-commit run mypy --all-files
+
+      - name: pylint
+        if: ${{ !cancelled() }}
+        run: uv run pre-commit run pylint --all-files
+
+      - name: pytest
+        if: ${{ !cancelled() }}
+        run: uv run pre-commit run pytest --all-files
