@@ -1,6 +1,6 @@
 [project]
 name = "music-diffusion"
-version = "1.2.1"
+version = "1.2.2"
 description = "Music synthesis with diffusion models"
 readme = "README.md"
 license = "MIT"
