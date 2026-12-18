@@ -90,7 +90,9 @@ Rationale: φcontext-economics, φexperiment-memory, φattractors, φsession-sta
 ## Project
 
 - Dependency order inside `src/music_diffusion`: `data → networks → options → saver, train,
-  generate → __main__`. Installation, commands and CLI options: `README.md`. Tools run as
+  generate → __main__`. Modules, classes and flows: `docs/ARCHITECTURE.md`. Commands, CLI
+  options and outputs: `docs/USAGE.md`. Network: `docs/neural_architecture.md`. Representation,
+  noise schedule, loss and samplers: `docs/diffusion_formulation.md`. Tools run as
   `.venv/bin/<tool>` (`uv sync` creates it).
 - Data representation, noise schedule, loss, sampler and defaults are read in the code, at the
   effective commit of the run under study.

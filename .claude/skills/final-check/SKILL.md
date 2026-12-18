@@ -19,7 +19,8 @@ right. Before running it, re-read the diff against `CLAUDE.md` and `.claude/rule
   threaded parameters, usage leaks, flags/defaults);
 - no docstring, no comment longer than one line, none that paraphrases or justifies;
 - nothing unrequested: no extra option, default, feature, refactor;
-- every changed module has its mirror test, and `README.md` follows a changed command or option.
+- every changed module has its mirror test, and `docs/` and `README.md` follow a changed command,
+  option, network or formulation.
 
 ## 1. Run
 

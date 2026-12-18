@@ -13,7 +13,7 @@ work, the repo what the work leaves behind. One home per fact; everything else p
 | a fact about a run, a measurement, a refuted hypothesis | its run folder in the archive, with its line in `.claude/knowledge/INDEX.md` |
 | a verdict the developer gives after listening | `.claude/knowledge/listening_labels.md`, their words |
 | a decision of the developer on a lever or a design | one row in `docs/decisions.md` |
-| what exists in the product | `README.md`, in the commit that changes it |
+| what exists in the product | `docs/ARCHITECTURE.md`, `USAGE.md`, `neural_architecture.md`, `diffusion_formulation.md`, in the commit that changes it |
 | a pitfall the code cannot show | one line in the public doc read when working there |
 | how Claude works | the harness, at kaizen |
 | a fact about this machine | memory |

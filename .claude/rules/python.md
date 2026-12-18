@@ -18,8 +18,10 @@ every line: tell, don't ask; constructor injection; no usage leak; minimal signa
 - Package boundaries: `data` knows nothing of `networks`; a network carries no training-only,
   probe-only or plotting-only member; measurement code lives under `.claude/skills/*/scripts/`,
   outside the package.
-- A change to a command, a CLI option or one of its defaults, the dataset format, the conditioning
-  or the generation procedure updates `README.md` in the same commit.
+- A change to a module, a command, a CLI option or one of its defaults, the dataset format, the
+  conditioning, the network, the loss, the sampler or the generation procedure updates
+  `docs/ARCHITECTURE.md`, `USAGE.md`, `neural_architecture.md` or `diffusion_formulation.md` in
+  the same commit, diagrams included, and `README.md` where its quick start shows it.
 - Comments: one line, for what the code cannot say (tensor shape, unit, formula) or to title a
   step. No docstring. A comment a change makes false is deleted.
 - Python ≥ 3.14, every function fully annotated (mypy `disallow_untyped_defs`). Classes

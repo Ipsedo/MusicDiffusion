@@ -33,7 +33,7 @@ its name:
 | NAME | `PascalCase` classes, `snake_case` functions/variables, `SCREAMING_CASE` `Final` constants, `__name` private members, `th` alias | `python.md` |
 | TYPE | function not fully annotated; `Any`, `cast` or `# type: ignore` hiding a real type | `python.md` |
 | TEST | module without its mirror test file; test that needs a GPU or a real dataset | `python.md` |
-| DOCS | `README.md` out of sync with the code (command, CLI option or default, dataset format, conditioning, generation procedure); a file not in English | `CLAUDE.md`, `python.md` |
+| DOCS | `README.md` or a file of `docs/` (register excepted) out of sync with the code (module, command, CLI option or default, dataset format, conditioning, network, loss, sampler, generation procedure); a file not in English | `CLAUDE.md`, `python.md` |
 | DEAD | dead code, unused import or member, duplicated logic across siblings | doctrine (leanest, symmetry) |
 
 Formatting (black, isort) is not a finding: the hook owns it.
